@@ -16,5 +16,7 @@
     "skipLibCheck": true,
     "noEmit": true
   },
+  // Types for `Astro.locals.t` in the routes. Starlight sites get them from Astro's generated `.astro/` types.
+  "files": ["node_modules/@astrojs/starlight/dist/global.d.ts"],
   "include": ["src", "test", "tsdown.config.ts"]
 }
