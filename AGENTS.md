@@ -35,6 +35,7 @@ Code runs in three places. This split explains most of the structure:
 - **Definitions fetched, not inlined:** the popover fetches `definitions.json` once on the first hover. Inlining into every page would bloat the HTML and pollute Pagefind search.
 - **Two virtual modules** (page data and client config) so the browser bundle doesn't include all definitions. Keep `src/client/` free of Node imports and of anything that pulls glossary data into it.
 - **Per-locale glossary pages, one definitions file:** content links point to the glossary of the document's locale; the popover derives the glossary page from the hovered link, so links inside it stay in the same locale. Definitions themselves aren't translated.
+- **Markdown glossary for LLMs** (`/<page>/glossary.md`, always on): `starlight-llms-txt` only renders the `docs` collection, so the injected glossary page never reaches `llms-full.txt`; in its output, term links point to a page the LLM can't see. Users link the Markdown file via its `optionalLinks`. Considered and rejected: appending a glossary section to `llms-full.txt` after the build (couples to another plugin's output), and a `<Glossary />` component for a real docs page (one file per locale, bigger change). Labels come from `locals.t` (Starlight's middleware runs for endpoints too), so the file uses the default locale's language.
 - **Popover CSS via Starlight's `customCss`** (`styles.css` export): CSS imported by the injected `page` script only reaches the page in `astro dev`; production builds emit it without linking it. `customCss` also covers the generated glossary page.
 - **"Learn more" labels are resolved at config time** with Starlight's `useTranslations`, so user overrides in `src/content/i18n/*.json` apply, and picked in the browser by `<html lang>`.
 
@@ -47,9 +48,9 @@ Code runs in three places. This split explains most of the structure:
 ## Verification
 
 1. `npm run typecheck && npm test && npm run build`.
-2. `npm run docs:build`, then check `docs/dist/` for `static-glossary-term` links with the `/starlight-static-glossary` base, the glossary page, `glossary/definitions.json`, no links on `examples/opt-out/`, and the popover CSS in a linked stylesheet.
+2. `npm run docs:build`, then check `docs/dist/` for `static-glossary-term` links with the `/starlight-static-glossary` base, the glossary page, `glossary/definitions.json`, `glossary/glossary.md`, no links on `examples/opt-out/`, and the popover CSS in a linked stylesheet.
 3. In the browser (`npm run docs:dev`, and `npx astro preview` in `docs/` for the production build): hovering or focusing a link opens the popover; moving into it keeps it open; leaving, Escape and scrolling close it. Definitions must load with one request on the first hover and none on page load.
-4. When touching URLs or i18n, test the cases the demo doesn't cover with a throwaway site: `base: '/docs'`, `trailingSlash: 'never'`, locales `root` (en) + `de`, `page: 'reference/terms'` and a page with `glossary: false`. Expected: links to `/docs/reference/terms#term-x` and `/docs/de/reference/terms#term-x`, a German page titled "Glossar" with "Mehr erfahren", definitions at `/docs/reference/terms/definitions.json`, no links on the opted-out page.
+4. When touching URLs or i18n, test the cases the demo doesn't cover with a throwaway site: `base: '/docs'`, `trailingSlash: 'never'`, locales `root` (en) + `de`, `page: 'reference/terms'` and a page with `glossary: false`. Expected: links to `/docs/reference/terms#term-x` and `/docs/de/reference/terms#term-x`, a German page titled "Glossar" with "Mehr erfahren", definitions at `/docs/reference/terms/definitions.json`, a German `/docs/reference/terms/glossary.md` (if `de` is the default locale), no links on the opted-out page.
 
 ## Known limitations
 

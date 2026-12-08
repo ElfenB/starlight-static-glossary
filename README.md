@@ -5,7 +5,7 @@ A [Starlight](https://starlight.astro.build) plugin for a glossary that links it
 - **Define terms once** in a JSON file. Wherever a term appears in your Markdown/MDX docs, it's linked to the glossary – no markup needed.
 - **Static:** links are added at build time, so they're part of the HTML and work without JavaScript.
 - **Popover:** hovering or focusing a link shows the definition, built from a small JSON file fetched on the first hover.
-- **Generated glossary page** for every locale of your site.
+- **Generated glossary page** for every locale of your site, plus a Markdown version for LLMs.
 - Respects Astro's `base` and `trailingSlash` settings. Interface text in English, German, French, Spanish and Italian.
 
 Requires Astro 7+ with the default [Sätteri](https://docs.astro.build/en/guides/markdown-content/#markdown-processors) Markdown processor and Starlight 0.43+.
@@ -104,11 +104,29 @@ The page title, "Also known as" and "Learn more" follow the page's locale. Overr
 
 Definitions themselves are not translated: all locales use the same glossary file.
 
+## Glossary for LLMs
+
+The glossary is also published as Markdown at `/<page>/glossary.md` (e.g. `/glossary/glossary.md`), in the language of your default locale. LLM tools that read your docs can use it to look up the terms linked in your pages.
+
+[`starlight-llms-txt`](https://github.com/delucis/starlight-llms-txt) only includes your content pages, not the generated glossary page. Link the Markdown glossary from `llms.txt` instead, using your site's full URL (including `base`):
+
+```js
+starlightLlmsTxt({
+  optionalLinks: [
+    {
+      label: "Glossary",
+      url: "https://example.com/glossary/glossary.md",
+      description: "definitions of the terms used in the documentation",
+    },
+  ],
+}),
+```
+
 ## Notes
 
 - With [`starlight-links-validator`](https://github.com/HiDeoo/starlight-links-validator), exclude glossary links, as the validator only knows content pages: `starlightLinksValidator({ exclude: ['/glossary/**'] })` (adjust for `page`, `base` and locales).
 - Changing the glossary file restarts `astro dev` so every page picks up the change.
-- The page and the definitions endpoint use `/<page>/` and `/<page>/definitions.json`; make sure no content page uses the same path.
+- The page and its endpoints use `/<page>/`, `/<page>/definitions.json` and `/<page>/glossary.md`; make sure no content page uses the same paths.
 
 ## Contributing
 

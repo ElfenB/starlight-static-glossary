@@ -41,7 +41,8 @@
     "./client": "./dist/client/popover.js",
     "./routes/Glossary.astro": "./dist/routes/Glossary.astro",
     "./routes/definitions.json": "./dist/routes/definitions.json.js",
-    "./styles.css": "./dist/client/popover.css"
+    "./styles.css": "./dist/client/popover.css",
+    "./routes/glossary.md": "./dist/routes/glossary.md.js"
   },
   "scripts": {
     "build": "tsdown",

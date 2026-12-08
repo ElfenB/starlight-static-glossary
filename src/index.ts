@@ -112,6 +112,11 @@ export default function starlightStaticGlossary(
                 pattern: `/${urls.pagePath}/definitions.json`,
                 prerender: true,
               });
+              injectRoute({
+                entrypoint: `${NAME}/routes/glossary.md`,
+                pattern: `/${urls.pagePath}/glossary.md`,
+                prerender: true,
+              });
               injectScript("page", `import '${NAME}/client';`);
 
               // Astro doesn't watch files read by integrations: restart the dev server when the glossary changes.
