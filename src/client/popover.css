@@ -1,0 +1,42 @@
+/* Glossary links in the docs and in definitions */
+.sl-markdown-content a.static-glossary-term,
+.static-glossary-popover a.static-glossary-term {
+  color: inherit;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+}
+
+/* Blank lines in a definition separate paragraphs */
+.static-glossary-definition {
+  white-space: pre-line;
+}
+
+.static-glossary-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(26rem, calc(100vw - 1rem));
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background-color: var(--sl-color-bg-nav);
+  box-shadow: var(--sl-shadow-md);
+  color: var(--sl-color-text);
+  font-size: var(--sl-text-sm);
+  line-height: var(--sl-line-height);
+}
+
+.static-glossary-popover p {
+  margin: 0;
+}
+
+.static-glossary-popover p + p {
+  margin-top: 0.5rem;
+}
+
+.static-glossary-popover-term {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}

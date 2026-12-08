@@ -1,0 +1,29 @@
+{
+  "build time": "The moment the static site generator renders all pages, before the site is deployed. Work done at build time costs nothing when readers visit the site.",
+  "CDN": {
+    "definition": "CDN stands for Content Delivery Network: servers around the world that store copies of a site's files and deliver them from a location close to the reader.",
+    "href": "https://developer.mozilla.org/en-US/docs/Glossary/CDN",
+    "aliases": ["Content Delivery Network"]
+  },
+  "component": "A reusable piece of user interface, such as a card, a tab group or a popover.",
+  "frontmatter": "Metadata at the top of a Markdown file, written between two lines of three dashes. It holds settings such as the page title.",
+  "locale": "A language version of a site, such as English or German. Starlight can serve one set of pages per locale.",
+  "Markdown": {
+    "definition": "A lightweight markup language: plain text with a few symbols for headings, lists, links and emphasis.",
+    "href": "https://commonmark.org"
+  },
+  "MDX": {
+    "definition": "Markdown that can also contain JavaScript expressions and components.",
+    "href": "https://mdxjs.com"
+  },
+  "Pagefind": {
+    "definition": "The search engine built into Starlight. It indexes the finished HTML pages at build time, so search works without a server.",
+    "href": "https://pagefind.app"
+  },
+  "popover": "A small box that appears next to an element and shows extra information, such as the definition of a glossary term.",
+  "static site generator": {
+    "definition": "A tool that turns content files, such as Markdown, into plain HTML pages.\n\nThe pages can then be served by any web server or CDN, without a database or application server.",
+    "href": "https://developer.mozilla.org/en-US/docs/Glossary/SSG",
+    "aliases": ["SSG"]
+  }
+}

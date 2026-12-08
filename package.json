@@ -1,0 +1,86 @@
+{
+  "name": "starlight-static-glossary",
+  "version": "0.1.0",
+  "description": "Starlight plugin that links glossary terms in your docs at build time and shows their definition in a popover.",
+  "keywords": [
+    "astro",
+    "glossary",
+    "popover",
+    "starlight",
+    "starlight-plugin",
+    "terminology",
+    "tooltip",
+    "withastro"
+  ],
+  "homepage": "https://github.com/ElfenB/starlight-static-glossary#readme",
+  "bugs": {
+    "url": "https://github.com/ElfenB/starlight-static-glossary/issues"
+  },
+  "license": "MIT",
+  "author": "ElfenB (https://github.com/ElfenB)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElfenB/starlight-static-glossary.git"
+  },
+  "workspaces": [
+    "docs"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./client": "./dist/client/popover.js",
+    "./routes/Glossary.astro": "./dist/routes/Glossary.astro",
+    "./routes/definitions.json": "./dist/routes/definitions.json.js",
+    "./styles.css": "./dist/client/popover.css"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepare": "npm run build",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "release": "semantic-release",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "format": "npm run fmt && npm run lint:fix",
+    "dev": "tsdown --watch",
+    "docs:dev": "npm run dev --workspace docs",
+    "docs:build": "npm run build --workspace docs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "satteri": "^0.11.7"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.13",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "semantic-release": "^26.0.1",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.2",
+    "astro": ">=7.4.13"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

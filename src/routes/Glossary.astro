@@ -1,0 +1,66 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import pageData from "virtual:starlight-static-glossary/page-data";
+// `.js`: this file is copied to dist/ unchanged, next to the compiled `lib/urls.js`.
+import { learnMoreLinkAttributes } from "../lib/urls.js";
+
+export const getStaticPaths = () =>
+  pageData.localeParams.map((locale) => ({
+    params: { locale: locale ?? undefined },
+  }));
+
+const { t } = Astro.locals;
+---
+
+<StarlightPage frontmatter={{ title: t("starlightStaticGlossary.title") }}>
+  <dl class="static-glossary">
+    {pageData.entries.map((entry) => (
+      <>
+        <dt id={entry.anchor}>{entry.term}</dt>
+
+        <dd>
+          <p class="static-glossary-definition">
+            {entry.definition.map((segment) =>
+              typeof segment === "string" ? (
+                segment
+              ) : (
+                <a class="static-glossary-term" href={`#${segment.anchor}`}>
+                  {segment.text}
+                </a>
+              ),
+            )}
+          </p>
+
+          {pageData.showAliases && entry.aliases.length > 0 && (
+            <p class="static-glossary-aliases">
+              {t("starlightStaticGlossary.aliases")}: {entry.aliases.join(", ")}
+            </p>
+          )}
+
+          {entry.moreHref && (
+            <p>
+              <a href={entry.moreHref} {...learnMoreLinkAttributes(entry.moreHref)}>
+                {t("starlightStaticGlossary.learnMore")}
+              </a>
+            </p>
+          )}
+        </dd>
+      </>
+    ))}
+  </dl>
+</StarlightPage>
+
+<style>
+  .static-glossary dt {
+    font-weight: 600;
+  }
+
+  .static-glossary dd > :first-child {
+    margin-top: 0;
+  }
+
+  .static-glossary-aliases {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>
