@@ -43,7 +43,9 @@ export type Locale = {
 };
 
 /** The site's locales, as configured in Starlight (a single English root locale by default). */
-export const getLocales = ({ locales }: HookParameters<"config:setup">["config"]): Locale[] =>
+export const getLocales = ({
+  locales,
+}: Pick<HookParameters<"config:setup">["config"], "locales">): Locale[] =>
   locales
     ? Object.entries(locales).map(([key, locale]) => ({
         lang: locale?.lang ?? (key === "root" ? "en" : key),

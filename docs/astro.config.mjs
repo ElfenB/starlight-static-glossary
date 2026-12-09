@@ -24,7 +24,6 @@ export default defineConfig({
             { label: "Turning off links", slug: "examples/opt-out" },
           ],
         },
-        { label: "Glossary", link: "/glossary/" },
       ],
     }),
   ],

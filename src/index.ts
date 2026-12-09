@@ -5,8 +5,9 @@ import { loadGlossaryFile } from "./lib/data.ts";
 import { getLocales, TRANSLATIONS } from "./lib/i18n.ts";
 import { createLinkTermsPlugin } from "./lib/link-terms.ts";
 import { createTermFinder, splitDefinition } from "./lib/matching.ts";
+import { addGlossaryToSidebar } from "./lib/sidebar.ts";
 import type { GlossaryClientConfig, GlossaryPageData } from "./lib/types.ts";
-import { createGlossaryUrls } from "./lib/urls.ts";
+import { createGlossaryUrls, toPagePath } from "./lib/urls.ts";
 
 export type StarlightStaticGlossaryOptions = {
   /** Path of the glossary JSON file, relative to the project root, e.g. `"./src/data/glossary.json"`. */
@@ -15,6 +16,8 @@ export type StarlightStaticGlossaryOptions = {
   page?: string;
   /** Show each entry's aliases on the glossary page. Default: `true`. */
   showAliases?: boolean;
+  /** Add a top-level link to an explicitly configured sidebar. Default: `"end"`; `false` disables it. */
+  sidebar?: false | "start" | "end";
 };
 
 const NAME = "starlight-static-glossary";
@@ -33,7 +36,9 @@ export default function starlightStaticGlossary(
       "config:setup"({
         absolutePathToLang,
         addIntegration,
+        astroConfig,
         config: starlightConfig,
+        logger,
         updateConfig: updateStarlightConfig,
         useTranslations,
       }) {
@@ -41,6 +46,23 @@ export default function starlightStaticGlossary(
         updateStarlightConfig({
           customCss: [...(starlightConfig.customCss ?? []), `${NAME}/styles.css`],
         });
+
+        if (options.sidebar !== false && isSatteriProcessor(astroConfig.markdown.processor)) {
+          const sidebar = addGlossaryToSidebar(
+            starlightConfig,
+            options.sidebar,
+            options.page,
+            (lang) => useTranslations(lang)("starlightStaticGlossary.title"),
+          );
+
+          if (sidebar) {
+            updateStarlightConfig({ sidebar });
+          } else {
+            logger.info(
+              `Glossary sidebar link not added: define a Starlight sidebar to use the "sidebar" option, or add a manual link to "/${toPagePath(options.page)}/" in a custom sidebar.`,
+            );
+          }
+        }
 
         addIntegration({
           hooks: {
@@ -64,7 +86,7 @@ export default function starlightStaticGlossary(
               const entries = loadGlossaryFile(dataFile);
               const findTerms = createTermFinder(entries);
               const locales = getLocales(starlightConfig);
-              const urls = createGlossaryUrls(config, options.page ?? "glossary");
+              const urls = createGlossaryUrls(config, options.page);
               const localePathByLang = new Map(locales.map(({ lang, path }) => [lang, path]));
 
               processor.options.hastPlugins.push(

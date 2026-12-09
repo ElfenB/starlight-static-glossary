@@ -2,6 +2,8 @@ import type { AstroConfig } from "astro";
 
 const trimSlashes = (path: string) => path.replaceAll(/^\/+|\/+$/g, "");
 
+export const toPagePath = (page = "glossary"): string => trimSlashes(page);
+
 export type GlossaryUrls = {
   definitions: string;
   /** Glossary page of a locale; `localePath` is e.g. `""` for the root locale or `"de"`. */
@@ -13,10 +15,10 @@ export type GlossaryUrls = {
 /** Builds glossary URLs that respect Astro's `base` and `trailingSlash` settings. */
 export const createGlossaryUrls = (
   { base, trailingSlash }: Pick<AstroConfig, "base" | "trailingSlash">,
-  page: string,
+  page?: string,
 ): GlossaryUrls => {
   const basePath = trimSlashes(base) ? `/${trimSlashes(base)}/` : "/";
-  const pagePath = trimSlashes(page);
+  const pagePath = toPagePath(page);
 
   return {
     definitions: `${basePath}${pagePath}/definitions.json`,
