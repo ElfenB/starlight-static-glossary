@@ -48,6 +48,16 @@ describe("createTermFinder", () => {
     ]);
   });
 
+  it("matches names with regular expression syntax literally", () => {
+    const find = createTermFinder(toGlossaryEntries({ "(C++)": "A", "Node.js": "B" }));
+    const text = "(C++) runs Node.js, not Nodexjs or (CCC)";
+
+    assert.deepEqual(
+      find(text).map(({ end, start }) => text.slice(start, end)),
+      ["(C++)", "Node.js"],
+    );
+  });
+
   it("rejects names used by two entries", () => {
     const entries = toGlossaryEntries({
       a: { aliases: ["Component"], definition: "A" },

@@ -3,10 +3,6 @@ import type { DefinitionSegment, GlossaryEntry } from "./types.ts";
 export type TermMatch = { end: number; entry: GlossaryEntry; start: number };
 export type TermFinder = (text: string) => TermMatch[];
 
-/** Characters with a special meaning in regular expressions (with the `u` flag). */
-const SYNTAX_CHARACTERS = /[$()*+./?[\\\]^{|}]/g;
-const escape = (text: string) => text.replaceAll(SYNTAX_CHARACTERS, String.raw`\$&`);
-
 /**
  * The form in which names are compared: whitespace collapsed and the first letter lowercased,
  * so "Component" also matches "component" at the start of a sentence, but "CMS" doesn't match "cms".
@@ -21,14 +17,15 @@ const toPattern = (key: string) => {
   const [first = "", ...rest] = key;
 
   const upper = first.toUpperCase();
-  const head = upper !== first && [...upper].length === 1 ? `[${first}${upper}]` : escape(first);
+  const head =
+    upper !== first && [...upper].length === 1 ? `[${first}${upper}]` : RegExp.escape(first);
 
   return (
     head +
     rest
       .join("")
       .split(" ")
-      .map(escape)
+      .map((part) => RegExp.escape(part))
       .join(String.raw`\s+`)
   );
 };

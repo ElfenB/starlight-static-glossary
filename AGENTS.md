@@ -68,7 +68,6 @@ Code runs in three places. This split explains most of the structure:
 - Automated checks of the demo build output (verification step 2) and the remaining URL/i18n cases (`trailingSlash`, locales; replaces step 4). Playwright tests for the popover against the demo site.
 - Possible features: per-term `caseSensitive`, excluding paths/selectors, letter grouping + table of contents on the glossary page, alias anchors, `firstOnly`, per-locale definition files.
 - Work with `starlight-links-validator` without a manual exclude.
-- Replace the hand-written regex escaping in `src/lib/matching.ts` with `RegExp.escape` (available since Node 24; needs an `ES2025`/`ESNext` lib in `tsconfig.json`).
 
 ## Conventions
 
